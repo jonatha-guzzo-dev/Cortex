@@ -1,5 +1,5 @@
 from sqlalchemy import func, select
-from sqlachemy.orm import Session
+from sqlalchemy.orm import Session
 
 from app.models.note import Note
 from app.schemas.note import NoteCreate, NoteUpdate

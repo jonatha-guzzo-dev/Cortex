@@ -1,6 +1,6 @@
 from fastapi import FastAPI
 
-from app.routers import health
+from app.routers import health, notes
 
 app = FastAPI(title="Cortex API")
 
