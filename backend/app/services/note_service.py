@@ -23,8 +23,8 @@ def list_notes(
     if q:
         stmt=stmt.where(Note.title.ilike(f"%{q}%"))
     total=db.scalar(select(func.count()).select_from(stmt.subquery()))
-    items=deb.scalars(
-        stmt.order_by(NOte.created_at.desc()).limit(limit).offset(offset)
+    items=db.scalar(
+        stmt.order_by(Note.created_at.desc()).limit(limit).offset(offset)
     ).all()
     return list (items), total or 0
 
