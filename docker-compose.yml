@@ -22,6 +22,7 @@ services:
     container_name: cortex_api
     environment:
       DATABASE_URL: postgresql+psycopg://cortex:cortex@db:5432/cortex
+      SECRET_KEY: ${SECRET_KEY}
     ports:
       - "8000:8000"
     depends_on:
