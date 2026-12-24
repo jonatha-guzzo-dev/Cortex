@@ -1,5 +1,7 @@
 from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field
+from app.schemas.tag import TagRead
+
 
 class NoteBase(BaseModel):
     title: str = Field(min_length=1, max_length=200)
@@ -8,6 +10,8 @@ class NoteBase(BaseModel):
 
 class NoteCreate(NoteBase):
     pass
+    tags: list[str] = []
+
 
 class NoteUpdate(BaseModel):
     title: str | None = Field(default=None, min_length=1,max_length= 200)
@@ -21,6 +25,8 @@ class NoteRead(NoteBase):
     summary: str | None
     created_at: datetime
     updated_at: datetime
+    tags: list[TagRead] = []
+
 
 
 class NoteList(BaseModel):
@@ -28,3 +34,6 @@ class NoteList(BaseModel):
     total: int
     limit: int
     offset: int
+    tags: list[str] | None = None
+
+
