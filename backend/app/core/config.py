@@ -13,5 +13,6 @@ class Settings(BaseSettings):
     secret_key: str
     jwt_algorithm: str = "HS256"
     access_token_expire_minutes: int = 60
+    test_database_url: str = "postgresql+psycopg://cortex:cortex@localhost:5433/cortex_test"
 
 settings = Settings()

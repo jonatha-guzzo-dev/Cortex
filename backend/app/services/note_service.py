@@ -30,8 +30,7 @@ def delete_note(db: Session, note: Note)->None:
     db.commit
 
 def create_note(db: Session, data: NoteCreate, user_id: int) -> Note:
-    note = Note(**data.model_dump(ex
-                                  clude={"tags"}), user_id=user_id)
+    note = Note(**data.model_dump(exclude={"tags"}), user_id=user_id)
     note.tags = tag_service.get_or_create_many(db, user_id, data.tags)
     db.add(note)
     db.commit()
